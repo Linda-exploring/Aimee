@@ -7,6 +7,7 @@ Projekt im Rahmen von „KI Vertiefung“.
 - `Firmensteckbrief-Radwerk-Mitte-BTA.pdf` – Firmensteckbrief
 - `Spickzettel-Agentic-Engineering.pdf` – Spickzettel zu Agentic Engineering
 - `notizenfile.md` – persönliche Notizen
+- `design.md` – Designvorgaben (Farben, Schrift, Logo, Bausteine, Texte); vor dem Bauen lesen
 
 ## Konventionen
 
