@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Das nette Radwerk – Fahrräder, Werkstatt und Dienstradleasing in Kassel</title>
+<meta name="description" content="Das nette Radwerk: Fahrradhändler mit eigener Werkstatt in Kassel. Räder und Reparatur für Privatkundschaft, Dienstradleasing für Firmen, Kliniken und Kommunen.">
+<meta property="og:title" content="Das nette Radwerk">
+<meta property="og:description" content="Fahrradhändler mit eigener Werkstatt in Kassel. Dienstradleasing für Firmen, Kliniken und Kommunen.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+
+<style>
+/* ===== Design-Variablen (nach design.md) ===== */
+:root {
+  --farbe-radblau: #1f5fbf;
+  --farbe-radblau-dunkel: #174a96;
+  --farbe-nachtblau: #0a1424;
+  --farbe-koralle: #ff6b4a;
+  --farbe-cyan: #5cc8ff;
+  --farbe-hell: #ffffff;
+  --farbe-hellgrau: #f5f7fa;
+  --farbe-linie: #d5dce6;
+  --farbe-text-gedaempft: #3d4a5e;
+
+  --abstand-s: 0.5rem;
+  --abstand-m: 1rem;
+  --abstand-l: 2rem;
+  --abstand-xl: 4rem;
+
+  --radius: 4px;
+  --breite: 68rem;
+  --schrift: system-ui, sans-serif;
+}
+
+/* ===== Grundlagen ===== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--farbe-nachtblau);
+  background: var(--farbe-hell);
+}
+h1, h2, h3 { line-height: 1.2; font-weight: 800; margin: 0 0 var(--abstand-m); }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+h3 { font-size: 1.15rem; font-weight: 700; }
+p { margin: 0 0 var(--abstand-m); max-width: 62ch; }
+a { color: var(--farbe-radblau); }
+a:hover { color: var(--farbe-radblau-dunkel); }
+:focus-visible { outline: 3px solid var(--farbe-nachtblau); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }
+[hidden] { display: none !important; }
+.huelle { max-width: var(--breite); margin: 0 auto; padding: 0 var(--abstand-m); }
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--farbe-nachtblau); color: #fff; padding: var(--abstand-s) var(--abstand-m);
+}
+.skip:focus { left: var(--abstand-m); top: var(--abstand-s); z-index: 10; }
+
+.icon {
+  width: 24px; height: 24px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* ===== Buttons ===== */
+.button {
+  display: inline-flex; align-items: center; gap: var(--abstand-s);
+  padding: 0.75rem 1.25rem;
+  background: var(--farbe-radblau); color: #fff;
+  font: inherit; font-weight: 600; text-decoration: none;
+  border: 2px solid var(--farbe-radblau); border-radius: var(--radius);
+  cursor: pointer;
+}
+.button:hover { background: var(--farbe-radblau-dunkel); border-color: var(--farbe-radblau-dunkel); color: #fff; }
+.button--zweit { background: transparent; color: var(--farbe-radblau); }
+.button--zweit:hover { background: var(--farbe-hellgrau); color: var(--farbe-radblau-dunkel); }
+
+/* Koralle: nur als Fläche mit dunklem Text, ein Element pro Ansicht */
+.marke {
+  display: inline-block; margin-bottom: var(--abstand-m);
+  padding: 0.25rem 0.75rem;
+  background: var(--farbe-koralle); color: var(--farbe-nachtblau);
+  font-weight: 700; font-size: 0.9rem; border-radius: var(--radius);
+}
+
+/* ===== Kopfzeile ===== */
+.kopf { background: var(--farbe-hell); border-bottom: 1px solid var(--farbe-linie); }
+.kopf__zeile {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--abstand-m); padding: var(--abstand-m) 0;
+}
+/* PLATZHALTER: hier kommt unverändert der Inhalt von bilder/radwerk-mitte-wortmarke-icon.svg hin */
+.logo {
+  display: inline-flex; align-items: center; gap: var(--abstand-s);
+  padding: 0.4rem 0.75rem;
+  border: 2px dashed var(--farbe-linie); border-radius: var(--radius);
+  color: var(--farbe-nachtblau); font-weight: 700; text-decoration: none;
+}
+.logo:hover { color: var(--farbe-radblau); }
+.menue-knopf {
+  display: none; align-items: center; gap: var(--abstand-s);
+  padding: 0.6rem 0.9rem; font: inherit; font-weight: 600;
+  background: var(--farbe-hell); color: var(--farbe-nachtblau);
+  border: 2px solid var(--farbe-nachtblau); border-radius: var(--radius); cursor: pointer;
+}
+.js .menue-knopf { display: inline-flex; }
+.navigation { display: flex; flex-wrap: wrap; align-items: center; gap: var(--abstand-m); width: 100%; }
+.js .navigation[data-offen="false"] { display: none; }
+.navigation ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--abstand-s); width: 100%; }
+.navigation a:not(.button) {
+  display: block; padding: 0.5rem 0; color: var(--farbe-nachtblau);
+  font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent;
+}
+.navigation a[aria-current="page"] { border-bottom-color: var(--farbe-radblau); color: var(--farbe-radblau); }
+.navigation a:not(.button):hover { color: var(--farbe-radblau); }
+
+/* ===== Abschnitte ===== */
+.abschnitt { padding: var(--abstand-xl) 0; }
+.abschnitt--grau { background: var(--farbe-hellgrau); }
+.abschnitt--dunkel { background: var(--farbe-nachtblau); color: #fff; }
+.abschnitt--dunkel a:not(.button) { color: var(--farbe-cyan); }
+.abschnitt--dunkel .button { background: #fff; color: var(--farbe-nachtblau); border-color: #fff; }
+.abschnitt--dunkel .button:hover { background: var(--farbe-cyan); border-color: var(--farbe-cyan); color: var(--farbe-nachtblau); }
+.einleitung { font-size: 1.15rem; }
+.ueberzeile {
+  margin: 0 0 var(--abstand-s); font-size: 0.85rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--farbe-radblau);
+}
+.abschnitt--dunkel .ueberzeile { color: var(--farbe-cyan); }
+.knopfzeile { display: flex; flex-wrap: wrap; gap: var(--abstand-m); margin-top: var(--abstand-l); }
+
+.hero { padding: var(--abstand-xl) 0; background: var(--farbe-hellgrau); }
+.hero h1 { max-width: 18ch; }
+
+/* ===== Karten ===== */
+.raster { display: grid; gap: var(--abstand-m); margin-top: var(--abstand-l); grid-template-columns: 1fr; }
+.karte {
+  background: var(--farbe-hell); border: 1px solid var(--farbe-linie);
+  border-radius: var(--radius); padding: var(--abstand-l);
+}
+.karte .icon { color: var(--farbe-radblau); margin-bottom: var(--abstand-s); }
+.karte p:last-child { margin-bottom: 0; }
+.karte--platzhalter { border-style: dashed; }
+
+.schritte { counter-reset: schritt; list-style: none; padding: 0; margin: var(--abstand-l) 0 0; display: grid; gap: var(--abstand-m); }
+.schritte li {
+  counter-increment: schritt; position: relative;
+  padding: var(--abstand-m) var(--abstand-m) var(--abstand-m) 3.5rem;
+  background: var(--farbe-hell); border: 1px solid var(--farbe-linie); border-radius: var(--radius);
+}
+.schritte li::before {
+  content: counter(schritt); position: absolute; left: var(--abstand-m); top: var(--abstand-m);
+  width: 2rem; height: 2rem; display: grid; place-items: center;
+  background: var(--farbe-radblau); color: #fff; font-weight: 700; border-radius: 50%;
+}
+.schritte p { margin: 0; }
+
+.platzhalter-text {
+  display: inline-block; padding: 0.1rem 0.5rem;
+  background: var(--farbe-hellgrau); border: 1px dashed var(--farbe-text-gedaempft);
+  border-radius: var(--radius); color: var(--farbe-text-gedaempft);
+}
+.abschnitt--grau .platzhalter-text { background: var(--farbe-hell); }
+
+.kontaktliste { list-style: none; padding: 0; margin: 0 0 var(--abstand-m); display: grid; gap: var(--abstand-s); }
+.kontaktliste li { display: flex; align-items: flex-start; gap: var(--abstand-s); }
+
+/* ===== Fußzeile ===== */
+.fuss { background: var(--farbe-nachtblau); color: #fff; padding: var(--abstand-l) 0; font-size: 0.95rem; }
+.fuss a { color: var(--farbe-cyan); }
+.fuss__zeile { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--abstand-m); }
+.fuss ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--abstand-m); flex-wrap: wrap; }
+.fuss p { margin: 0; }
+
+/* ===== Tablet und Desktop ===== */
+@media (min-width: 48rem) {
+  .raster--zwei { grid-template-columns: repeat(2, 1fr); }
+  .raster--drei { grid-template-columns: repeat(3, 1fr); }
+  .schritte { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 60rem) {
+  .menue-knopf { display: none !important; }
+  .navigation, .js .navigation[data-offen="false"] { display: flex; width: auto; flex-wrap: nowrap; gap: var(--abstand-l); }
+  .navigation ul { flex-direction: row; width: auto; gap: var(--abstand-l); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<!-- Symbole: Outline, 24-px-Raster -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-rad" viewBox="0 0 24 24"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 8h6l3.5 9M9 8 12 17h6.5M8 5h3"/></symbol>
+    <symbol id="i-werkzeug" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L9 22l-3-3Z M14.5 6.5l3 3"/></symbol>
+    <symbol id="i-hilfe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+    <symbol id="i-haus" viewBox="0 0 24 24"><path d="M4 21V5l8-2 8 2v16M2 21h20M9 9h2M13 9h2M9 13h2M13 13h2M10 21v-4h4v4"/></symbol>
+    <symbol id="i-muenzen" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.2A3.5 3.5 0 0 0 12 8c-1.7 0-3 1-3 2.3 0 3 6 1.4 6 4.4 0 1.300-1.300 2.300-3 2.300a3.500 3.500 0 0 1-3-1.200M12 6.500v1.500m0 8v1.500"/></symbol>
+    <symbol id="i-karte" viewBox="0 0 24 24"><path d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21Z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-telefon" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-menue" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-warenkorb" viewBox="0 0 24 24"><path d="M3 4h2l2.500 11h10L20 8H6.500"/><circle cx="9" cy="19" r="1.500"/><circle cx="17" cy="19" r="1.500"/></symbol>
+    <symbol id="i-schule" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5Z M6 11.500V16c0 1.500 2.700 3 6 3s6-1.500 6-3v-4.500M22 9v6"/></symbol>
+  </defs>
+</svg>
+
+<header class="kopf">
+  <div class="huelle kopf__zeile">
+    <a class="logo" href="#start" aria-label="Das nette Radwerk, zur Startseite">
+      <svg class="icon" aria-hidden="true"><use href="#i-rad"/></svg>
+      Das nette Radwerk
+    </a>
+    <button class="menue-knopf" type="button" aria-expanded="false" aria-controls="hauptnavigation" id="menue-knopf">
+      <svg class="icon" aria-hidden="true"><use href="#i-menue"/></svg>
+      Menü
+    </button>
+    <nav class="navigation" id="hauptnavigation" aria-label="Hauptnavigation" data-offen="true">
+      <ul>
+        <li><a href="#start" data-ansicht="start">Start</a></li>
+        <li><a href="#b2b" data-ansicht="b2b">Für Unternehmen</a></li>
+      </ul>
+      <!-- PLATZHALTER: Adresse des B2C-Shops eintragen (externes Tool) -->
+      <a class="button" href="#start" data-shop-link>
+        <svg class="icon" aria-hidden="true"><use href="#i-warenkorb"/></svg>
+        Zum Shop
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="inhalt">
+
+  <!-- ===================== STARTSEITE (B2C) ===================== -->
+  <div id="start" data-ansicht-bereich="start">
+
+    <section class="hero" aria-labelledby="start-titel">
+      <div class="huelle">
+        <span class="marke">Seit 1989 in Kassel</span>
+        <h1 id="start-titel" tabindex="-1">Erst anschauen, dann sagen.</h1>
+        <p class="einleitung">Bei uns bekommen Sie Fahrräder, Reparatur und einen guten Rat, und das mit eigener Werkstatt direkt vor Ort. Man kennt sich hier.</p>
+        <div class="knopfzeile">
+          <a class="button" href="#start" data-shop-link>
+            <svg class="icon" aria-hidden="true"><use href="#i-warenkorb"/></svg>
+            Räder im Shop ansehen
+          </a>
+          <a class="button button--zweit" href="#kontakt">
+            <svg class="icon" aria-hidden="true"><use href="#i-karte"/></svg>
+            Werkstatt besuchen
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt" aria-labelledby="angebot-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Für Privatkundschaft</p>
+        <h2 id="angebot-titel">Rund ums Rad</h2>
+        <div class="raster raster--drei">
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-rad"/></svg>
+            <h3>Räder kaufen</h3>
+            <p>Stöbern Sie im Shop und kommen Sie zum Probefahren und Beraten in den Laden.</p>
+          </article>
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>
+            <h3>Reparatur in der Werkstatt</h3>
+            <p>Wir schauen uns Ihr Rad zuerst an und sagen Ihnen dann, was nötig ist. Reparieren geht bei uns vor Ersetzen.</p>
+          </article>
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-hilfe"/></svg>
+            <h3>Selbsthilfewerkstatt</h3>
+            <p>Ständer, Werkzeug und ein guter Rat direkt neben den Läden. Wer mag, schraubt allein, und wer fragt, bekommt Hilfe.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--grau" aria-labelledby="lokal-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Verwurzelt in Kassel und Göttingen</p>
+        <h2 id="lokal-titel">Viele haben hier schon als Kinder ihr Rad aufgepumpt</h2>
+        <p>Heiner Vogelsang eröffnete 1989 eine Werkstatt in einem Kasseler Hinterhof. Heute führt seine Tochter Merle die Firma, und Heiner leitet weiter die Werkstatt.</p>
+        <div class="raster raster--drei">
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-schule"/></svg>
+            <h3>Mit den Schulen</h3>
+            <p>Fahrradwerkstatt als AG, Radcheck vor der Radfahrprüfung und Praktikumsplätze in beiden Städten.</p>
+          </article>
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-hilfe"/></svg>
+            <h3>Fragen ist erlaubt</h3>
+            <p>Eine Frage vorab spart später Ärger. Fragen Sie uns, wir nehmen uns die Zeit.</p>
+          </article>
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg>
+            <h3>Zusagen halten</h3>
+            <p>Was wir zusagen, halten wir. Und wenn etwas länger dauert, sagen wir es Ihnen rechtzeitig.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--dunkel" aria-labelledby="teaser-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Für Firmen, Kliniken und Kommunen</p>
+        <h2 id="teaser-titel">Dienstradleasing für Ihr Team</h2>
+        <p>Wir beraten Sie zum Leasing von Diensträdern und kümmern uns um die Wartung in unserer Werkstatt.</p>
+        <div class="knopfzeile">
+          <a class="button" href="#b2b">Dienstradleasing ansehen</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="kontakt" aria-labelledby="kontakt-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Kontakt und Standort</p>
+        <h2 id="kontakt-titel">Kommen Sie vorbei</h2>
+        <ul class="kontaktliste">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-karte"/></svg><span>Kassel: <span class="platzhalter-text">[Adresse folgt]</span></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg><span><span class="platzhalter-text">[Telefonnummer folgt]</span></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span><a href="mailto:?subject=Anfrage%20an%20Das%20nette%20Radwerk">E-Mail schreiben</a> <span class="platzhalter-text">[Adresse folgt]</span></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg><span>Öffnungszeiten: <span class="platzhalter-text">[folgen]</span></span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== B2B-ANSICHT ===================== -->
+  <div id="b2b" data-ansicht-bereich="b2b">
+
+    <section class="hero" aria-labelledby="b2b-titel">
+      <div class="huelle">
+        <span class="marke">Für Firmen, Kliniken und Kommunen</span>
+        <h1 id="b2b-titel" tabindex="-1">Dienstradleasing mit Werkstatt vor Ort</h1>
+        <p class="einleitung">Wir beraten Sie, stellen die Räder bereit und warten sie in unserer eigenen Werkstatt in Kassel. Sie haben einen festen Ansprechpartner statt einer Hotline.</p>
+        <div class="knopfzeile">
+          <a class="button" href="mailto:?subject=B2B-Anfrage%20Dienstradleasing">
+            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            Beratung anfragen
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt" aria-labelledby="leasing-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Dienstradleasing</p>
+        <h2 id="leasing-titel">So läuft es ab</h2>
+        <p>Wir halten den Ablauf bewusst einfach. Die Einzelheiten besprechen wir mit Ihnen, denn jede Organisation hat andere Anforderungen.</p>
+        <ol class="schritte">
+          <li><h3>Beratung</h3><p>Wir klären gemeinsam, wer Räder braucht und was zu Ihrem Haus passt.</p></li>
+          <li><h3>Räder auswählen</h3><p>Ihr Team wählt passende Räder, und wir beraten dabei.</p></li>
+          <li><h3>Übergabe und Betreuung</h3><p>Wir übergeben die Räder und bleiben für Fragen und Wartung erreichbar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--grau" aria-labelledby="kosten-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Kostenrahmen</p>
+        <h2 id="kosten-titel">Womit Sie rechnen können</h2>
+        <p>Die Kosten hängen vom Radtyp, von der Laufzeit und von der Zahl der Räder ab. Feste Preise nennen wir deshalb nicht pauschal, sondern erst nach einem Gespräch mit Ihnen.</p>
+        <div class="raster raster--zwei">
+          <article class="karte karte--platzhalter">
+            <svg class="icon" aria-hidden="true"><use href="#i-muenzen"/></svg>
+            <h3>Kostenrahmen</h3>
+            <p><span class="platzhalter-text">[Kostenrahmen folgt: Spanne und Einflussfaktoren, mit Merle und Dilan abzustimmen]</span></p>
+          </article>
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-hilfe"/></svg>
+            <h3>Was Ihre Kosten beeinflusst</h3>
+            <p>Radtyp, Laufzeit, Anzahl der Räder und der gewünschte Wartungsumfang.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt" aria-labelledby="wartung-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Wartung</p>
+        <h2 id="wartung-titel">Die Werkstatt gehört zum Haus</h2>
+        <p>Diensträder werden gefahren und müssen gewartet werden. Das übernimmt unsere eigene Werkstatt, die Wege sind kurz, und Sie sprechen mit den Menschen, die auch schrauben.</p>
+        <div class="raster raster--zwei">
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>
+            <h3>Wartung und Reparatur</h3>
+            <p>Reparieren vor Ersetzen: Wir schauen zuerst an, was das Rad braucht.</p>
+          </article>
+          <article class="karte karte--platzhalter">
+            <svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg>
+            <h3>Wartungspakete</h3>
+            <p><span class="platzhalter-text">[Wartungsangebote im Jobleasing folgen]</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--grau" aria-labelledby="zielgruppen-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Für wen</p>
+        <h2 id="zielgruppen-titel">Wir arbeiten mit Firmen, Kliniken und Kommunen</h2>
+        <div class="raster raster--drei">
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg>
+            <h3>Firmen</h3>
+            <p>Ein Dienstrad ist für Ihr Team ein Angebot, das viele schätzen.</p>
+          </article>
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-hilfe"/></svg>
+            <h3>Kliniken und Pflege</h3>
+            <p>Auch bei Schichtdienst und wechselnden Wegen können Räder eine Lösung sein. Wir besprechen mit Ihnen, was passt.</p>
+          </article>
+          <article class="karte">
+            <svg class="icon" aria-hidden="true"><use href="#i-karte"/></svg>
+            <h3>Kommunen</h3>
+            <p>Wir kennen die Region und sind für Verwaltungen vor Ort erreichbar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--dunkel" id="b2b-kontakt" aria-labelledby="b2b-kontakt-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Anfrage</p>
+        <h2 id="b2b-kontakt-titel">Sprechen Sie mit uns</h2>
+        <p>Schreiben Sie uns kurz, worum es geht. Wir melden uns bei Ihnen.</p>
+        <ul class="kontaktliste">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span><a href="mailto:?subject=B2B-Anfrage%20Dienstradleasing">B2B-Anfrage per E-Mail senden</a> <span class="platzhalter-text" style="color:var(--farbe-nachtblau)">[Adresse folgt]</span></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg><span><span class="platzhalter-text" style="color:var(--farbe-nachtblau)">[Telefonnummer folgt]</span></span></li>
+        </ul>
+        <div class="knopfzeile">
+          <a class="button" href="mailto:?subject=B2B-Anfrage%20Dienstradleasing">Beratung anfragen</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="fuss">
+  <div class="huelle fuss__zeile">
+    <p>Das nette Radwerk · Radwerk Mitte GmbH · Kassel und Göttingen</p>
+    <ul>
+      <!-- PLATZHALTER: Impressum und Datenschutzerklärung müssen noch erstellt werden -->
+      <li>Impressum (folgt)</li>
+      <li>Datenschutz (folgt)</li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+/* Navigation per URL-Hash: zeigt "#start" oder "#b2b", sonst Startseite */
+(function () {
+  'use strict';
+
+  var ansichten = {
+    start: document.querySelector('[data-ansicht-bereich="start"]'),
+    b2b: document.querySelector('[data-ansicht-bereich="b2b"]')
+  };
+  var knopf = document.getElementById('menue-knopf');
+  var navigation = document.getElementById('hauptnavigation');
+  var erstesLaden = true;
+
+  document.documentElement.classList.add('js');
+
+  /* Menü auf Mobilgeräten: standardmäßig geschlossen */
+  function menueSetzen(offen) {
+    navigation.setAttribute('data-offen', offen ? 'true' : 'false');
+    knopf.setAttribute('aria-expanded', offen ? 'true' : 'false');
+  }
+  menueSetzen(false);
+  knopf.addEventListener('click', function () {
+    menueSetzen(knopf.getAttribute('aria-expanded') !== 'true');
+  });
+
+  function anzeigen() {
+    var hash = window.location.hash.replace('#', '');
+    var aktiv = ansichten[hash] ? hash : null;
+
+    /* Anker innerhalb einer Ansicht (z. B. #kontakt) behalten die aktuelle Ansicht */
+    if (!aktiv && hash && document.getElementById(hash)) {
+      var bereich = document.getElementById(hash).closest('[data-ansicht-bereich]');
+      if (bereich) { aktiv = bereich.getAttribute('data-ansicht-bereich'); }
+    }
+    aktiv = aktiv || 'start';
+
+    Object.keys(ansichten).forEach(function (name) {
+      ansichten[name].hidden = (name !== aktiv);
+    });
+
+    document.querySelectorAll('[data-ansicht]').forEach(function (link) {
+      if (link.getAttribute('data-ansicht') === aktiv) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+
+    menueSetzen(false);
+
+    /* Fokus auf die Überschrift der aktiven Ansicht (nicht beim ersten Laden) */
+    if (ansichten[hash] && !erstesLaden) {
+      ansichten[aktiv].querySelector('h1').focus();
+      window.scrollTo(0, 0);
+    }
+    document.title = (aktiv === 'b2b' ? 'Dienstradleasing für Unternehmen – ' : '') +
+      'Das nette Radwerk' + (aktiv === 'b2b' ? '' : ' – Fahrräder, Werkstatt und Dienstradleasing in Kassel');
+    erstesLaden = false;
+  }
+
+  window.addEventListener('hashchange', anzeigen);
+  anzeigen();
+})();
+</script>
+</body>
+</html>
