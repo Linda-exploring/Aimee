@@ -531,6 +531,13 @@ a:hover { color: var(--farbe-radblau-dunkel); }
   knopf.addEventListener('click', function () {
     menueSetzen(knopf.getAttribute('aria-expanded') !== 'true');
   });
+  /* Escape schließt das offene Menü und gibt den Fokus an den Menü-Button zurück */
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && knopf.getAttribute('aria-expanded') === 'true') {
+      menueSetzen(false);
+      knopf.focus();
+    }
+  });
 
   function anzeigen() {
     var hash = window.location.hash.replace('#', '');
