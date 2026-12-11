@@ -146,7 +146,6 @@ a:hover { color: var(--farbe-radblau-dunkel); }
 }
 .karte .icon { color: var(--farbe-radblau); margin-bottom: var(--abstand-s); }
 .karte p:last-child { margin-bottom: 0; }
-.karte--platzhalter { border-style: dashed; }
 
 .schritte { counter-reset: schritt; list-style: none; padding: 0; margin: var(--abstand-l) 0 0; display: grid; gap: var(--abstand-m); }
 .schritte li {
@@ -161,12 +160,8 @@ a:hover { color: var(--farbe-radblau-dunkel); }
 }
 .schritte p { margin: 0; }
 
-.platzhalter-text {
-  display: inline-block; padding: 0.1rem 0.5rem;
-  background: var(--farbe-hellgrau); border: 1px dashed var(--farbe-text-gedaempft);
-  border-radius: var(--radius); color: var(--farbe-text-gedaempft);
-}
-.abschnitt--grau .platzhalter-text { background: var(--farbe-hell); }
+.text { max-width: 46rem; }
+.text h2 { margin-top: var(--abstand-l); font-size: 1.3rem; }
 
 .kontaktliste { list-style: none; padding: 0; margin: 0 0 var(--abstand-m); display: grid; gap: var(--abstand-s); }
 .kontaktliste li { display: flex; align-items: flex-start; gap: var(--abstand-s); }
@@ -177,6 +172,7 @@ a:hover { color: var(--farbe-radblau-dunkel); }
 .fuss__zeile { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--abstand-m); }
 .fuss ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--abstand-m); flex-wrap: wrap; }
 .fuss p { margin: 0; }
+.fuss__hinweis { margin-top: var(--abstand-m); font-size: 0.85rem; }
 
 /* ===== Tablet und Desktop ===== */
 @media (min-width: 48rem) {
@@ -230,8 +226,8 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <li><a href="#start" data-ansicht="start">Start</a></li>
         <li><a href="#b2b" data-ansicht="b2b">Für Unternehmen</a></li>
       </ul>
-      <!-- PLATZHALTER: Adresse des B2C-Shops eintragen (externes Tool) -->
-      <a class="button" href="#start" data-shop-link>
+      <!-- Beispieladresse des externen B2C-Shops; vor dem Livegang ersetzen -->
+      <a class="button" href="https://shop.radwerk-mitte.example/">
         <svg class="icon" aria-hidden="true"><use href="#i-warenkorb"/></svg>
         Zum Shop
       </a>
@@ -250,7 +246,7 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <h1 id="start-titel" tabindex="-1">Erst anschauen, dann sagen.</h1>
         <p class="einleitung">Bei uns bekommen Sie Fahrräder, Reparatur und einen guten Rat, und das mit eigener Werkstatt direkt vor Ort. Man kennt sich hier.</p>
         <div class="knopfzeile">
-          <a class="button" href="#start" data-shop-link>
+          <a class="button" href="https://shop.radwerk-mitte.example/">
             <svg class="icon" aria-hidden="true"><use href="#i-warenkorb"/></svg>
             Räder im Shop ansehen
           </a>
@@ -327,10 +323,10 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <p class="ueberzeile">Kontakt und Standort</p>
         <h2 id="kontakt-titel">Kommen Sie vorbei</h2>
         <ul class="kontaktliste">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-karte"/></svg><span>Kassel: <span class="platzhalter-text">[Adresse folgt]</span></span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg><span><span class="platzhalter-text">[Telefonnummer folgt]</span></span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span><a href="mailto:?subject=Anfrage%20an%20Das%20nette%20Radwerk">E-Mail schreiben</a> <span class="platzhalter-text">[Adresse folgt]</span></span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg><span>Öffnungszeiten: <span class="platzhalter-text">[folgen]</span></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-karte"/></svg><span>Kassel: Beispielstraße 12, 34117 Kassel</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg><span><a href="tel:+495615550100">0561 555 0100</a></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span><a href="mailto:info@radwerk-mitte.example?subject=Anfrage%20an%20Das%20nette%20Radwerk">info@radwerk-mitte.example</a></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg><span>Öffnungszeiten: Montag bis Freitag 9 bis 18 Uhr, Samstag 10 bis 14 Uhr</span></li>
         </ul>
       </div>
     </section>
@@ -345,7 +341,7 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <h1 id="b2b-titel" tabindex="-1">Dienstradleasing mit Werkstatt vor Ort</h1>
         <p class="einleitung">Wir beraten Sie, stellen die Räder bereit und warten sie in unserer eigenen Werkstatt in Kassel. Sie haben einen festen Ansprechpartner statt einer Hotline.</p>
         <div class="knopfzeile">
-          <a class="button" href="mailto:?subject=B2B-Anfrage%20Dienstradleasing">
+          <a class="button" href="mailto:firmenkunden@radwerk-mitte.example?subject=B2B-Anfrage%20Dienstradleasing">
             <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
             Beratung anfragen
           </a>
@@ -372,10 +368,11 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <h2 id="kosten-titel">Womit Sie rechnen können</h2>
         <p>Die Kosten hängen vom Radtyp, von der Laufzeit und von der Zahl der Räder ab. Feste Preise nennen wir deshalb nicht pauschal, sondern erst nach einem Gespräch mit Ihnen.</p>
         <div class="raster raster--zwei">
-          <article class="karte karte--platzhalter">
+          <article class="karte">
             <svg class="icon" aria-hidden="true"><use href="#i-muenzen"/></svg>
             <h3>Kostenrahmen</h3>
-            <p><span class="platzhalter-text">[Kostenrahmen folgt: Spanne und Einflussfaktoren, mit Merle und Dilan abzustimmen]</span></p>
+            <p>Je nach Radtyp liegen monatliche Leasingraten bei etwa 40 bis 150 € pro Rad, bei Laufzeiten von meist 36 Monaten.</p>
+            <p>Das sind Richtwerte, kein Angebot. Ihr Preis ergibt sich aus dem Gespräch.</p>
           </article>
           <article class="karte">
             <svg class="icon" aria-hidden="true"><use href="#i-hilfe"/></svg>
@@ -397,10 +394,10 @@ a:hover { color: var(--farbe-radblau-dunkel); }
             <h3>Wartung und Reparatur</h3>
             <p>Reparieren vor Ersetzen: Wir schauen zuerst an, was das Rad braucht.</p>
           </article>
-          <article class="karte karte--platzhalter">
+          <article class="karte">
             <svg class="icon" aria-hidden="true"><use href="#i-haus"/></svg>
-            <h3>Wartungspakete</h3>
-            <p><span class="platzhalter-text">[Wartungsangebote im Jobleasing folgen]</span></p>
+            <h3>Wartung im Leasing</h3>
+            <p>Sie können die Wartung in die Leasingrate aufnehmen. Dann enthält sie eine jährliche Inspektion in unserer Werkstatt. Verschleißteile und Reparaturen rechnen wir nach Aufwand ab, und wir sagen es vorher.</p>
           </article>
         </div>
       </div>
@@ -436,12 +433,54 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <h2 id="b2b-kontakt-titel">Sprechen Sie mit uns</h2>
         <p>Schreiben Sie uns kurz, worum es geht. Wir melden uns bei Ihnen.</p>
         <ul class="kontaktliste">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span><a href="mailto:?subject=B2B-Anfrage%20Dienstradleasing">B2B-Anfrage per E-Mail senden</a> <span class="platzhalter-text" style="color:var(--farbe-nachtblau)">[Adresse folgt]</span></span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg><span><span class="platzhalter-text" style="color:var(--farbe-nachtblau)">[Telefonnummer folgt]</span></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span><a href="mailto:firmenkunden@radwerk-mitte.example?subject=B2B-Anfrage%20Dienstradleasing">firmenkunden@radwerk-mitte.example</a></span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg><span><a href="tel:+495615550110">0561 555 0110</a></span></li>
         </ul>
         <div class="knopfzeile">
-          <a class="button" href="mailto:?subject=B2B-Anfrage%20Dienstradleasing">Beratung anfragen</a>
+          <a class="button" href="mailto:firmenkunden@radwerk-mitte.example?subject=B2B-Anfrage%20Dienstradleasing">Beratung anfragen</a>
         </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== IMPRESSUM ===================== -->
+  <div id="impressum" data-ansicht-bereich="impressum">
+    <section class="abschnitt" aria-labelledby="impressum-titel">
+      <div class="huelle text">
+        <h1 id="impressum-titel" tabindex="-1">Impressum</h1>
+        <p>Beispieltext für eine fiktive Übungsfirma. Vor einer echten Veröffentlichung müssen die Angaben durch die echten ersetzt und rechtlich geprüft werden.</p>
+        <h2>Angaben nach § 5 DDG</h2>
+        <p>Radwerk Mitte GmbH<br>Beispielstraße 12<br>34117 Kassel</p>
+        <h2>Vertreten durch</h2>
+        <p>Merle Vogelsang, Geschäftsführung</p>
+        <h2>Kontakt</h2>
+        <p>Telefon: 0561 555 0100<br>E-Mail: info@radwerk-mitte.example</p>
+        <h2>Registereintrag</h2>
+        <p>Handelsregister des Amtsgerichts Kassel, HRB 00000 (Beispielwert)<br>Umsatzsteuer-ID: DE000000000 (Beispielwert)</p>
+        <p><a href="#start">Zurück zur Startseite</a></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== DATENSCHUTZ ===================== -->
+  <div id="datenschutz" data-ansicht-bereich="datenschutz">
+    <section class="abschnitt" aria-labelledby="datenschutz-titel">
+      <div class="huelle text">
+        <h1 id="datenschutz-titel" tabindex="-1">Datenschutz</h1>
+        <p>Beispieltext für eine fiktive Übungsfirma. Vor einer echten Veröffentlichung muss er rechtlich geprüft werden, zum Beispiel von der externen Datenschutzbeauftragten.</p>
+        <h2>Verantwortlich</h2>
+        <p>Radwerk Mitte GmbH, Beispielstraße 12, 34117 Kassel, info@radwerk-mitte.example</p>
+        <h2>Diese Website</h2>
+        <p>Wir setzen auf dieser Website keine Cookies, keine Tracker und keine Webanalyse ein. Wir laden keine Schriften oder Skripte von fremden Servern nach.</p>
+        <h2>Server-Logdateien</h2>
+        <p>Beim Aufruf der Seite verarbeitet der Webserver technisch notwendige Daten, zum Beispiel die IP-Adresse, Datum und Uhrzeit sowie die abgerufene Seite. Das dient dem sicheren Betrieb der Seite.</p>
+        <h2>Kontakt per E-Mail oder Telefon</h2>
+        <p>Wenn Sie uns schreiben oder anrufen, verwenden wir Ihre Angaben nur, um Ihre Anfrage zu beantworten. Auf der Seite gibt es kein Formular.</p>
+        <h2>Externer Shop</h2>
+        <p>Der Link „Zum Shop“ führt zu einem externen Anbieter. Dort gelten dessen eigene Datenschutzhinweise.</p>
+        <h2>Ihre Rechte</h2>
+        <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch. Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren.</p>
+        <p><a href="#start">Zurück zur Startseite</a></p>
       </div>
     </section>
   </div>
@@ -452,10 +491,12 @@ a:hover { color: var(--farbe-radblau-dunkel); }
   <div class="huelle fuss__zeile">
     <p>Das nette Radwerk · Radwerk Mitte GmbH · Kassel und Göttingen</p>
     <ul>
-      <!-- PLATZHALTER: Impressum und Datenschutzerklärung müssen noch erstellt werden -->
-      <li>Impressum (folgt)</li>
-      <li>Datenschutz (folgt)</li>
+      <li><a href="#impressum">Impressum</a></li>
+      <li><a href="#datenschutz">Datenschutz</a></li>
     </ul>
+  </div>
+  <div class="huelle">
+    <p class="fuss__hinweis">Fiktive Übungsfirma. Alle Personen, Zahlen und Kunden sind erfunden.</p>
   </div>
 </footer>
 
@@ -464,9 +505,15 @@ a:hover { color: var(--farbe-radblau-dunkel); }
 (function () {
   'use strict';
 
-  var ansichten = {
-    start: document.querySelector('[data-ansicht-bereich="start"]'),
-    b2b: document.querySelector('[data-ansicht-bereich="b2b"]')
+  var ansichten = {};
+  document.querySelectorAll('[data-ansicht-bereich]').forEach(function (bereich) {
+    ansichten[bereich.getAttribute('data-ansicht-bereich')] = bereich;
+  });
+  var titel = {
+    start: 'Das nette Radwerk – Fahrräder, Werkstatt und Dienstradleasing in Kassel',
+    b2b: 'Dienstradleasing für Unternehmen – Das nette Radwerk',
+    impressum: 'Impressum – Das nette Radwerk',
+    datenschutz: 'Datenschutz – Das nette Radwerk'
   };
   var knopf = document.getElementById('menue-knopf');
   var navigation = document.getElementById('hauptnavigation');
@@ -514,8 +561,7 @@ a:hover { color: var(--farbe-radblau-dunkel); }
       ansichten[aktiv].querySelector('h1').focus();
       window.scrollTo(0, 0);
     }
-    document.title = (aktiv === 'b2b' ? 'Dienstradleasing für Unternehmen – ' : '') +
-      'Das nette Radwerk' + (aktiv === 'b2b' ? '' : ' – Fahrräder, Werkstatt und Dienstradleasing in Kassel');
+    document.title = titel[aktiv];
     erstesLaden = false;
   }
 
