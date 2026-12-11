@@ -518,6 +518,7 @@ a:hover { color: var(--farbe-radblau-dunkel); }
   var knopf = document.getElementById('menue-knopf');
   var navigation = document.getElementById('hauptnavigation');
   var erstesLaden = true;
+  var aktuelleAnsicht = null;
 
   document.documentElement.classList.add('js');
 
@@ -538,9 +539,11 @@ a:hover { color: var(--farbe-radblau-dunkel); }
     /* Anker innerhalb einer Ansicht (z. B. #kontakt) behalten die aktuelle Ansicht */
     if (!aktiv && hash && document.getElementById(hash)) {
       var bereich = document.getElementById(hash).closest('[data-ansicht-bereich]');
-      if (bereich) { aktiv = bereich.getAttribute('data-ansicht-bereich'); }
+      /* Ziele außerhalb der Ansichten (z. B. "Zum Inhalt springen") lassen die Ansicht unverändert */
+      aktiv = bereich ? bereich.getAttribute('data-ansicht-bereich') : aktuelleAnsicht;
     }
     aktiv = aktiv || 'start';
+    aktuelleAnsicht = aktiv;
 
     Object.keys(ansichten).forEach(function (name) {
       ansichten[name].hidden = (name !== aktiv);
