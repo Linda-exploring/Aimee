@@ -14,3 +14,5 @@ Projekt im Rahmen von „KI Vertiefung“.
 - Antworten und Kommentare auf Deutsch.
 - `.env`, `node_modules/` und `Thumbs.db` sind per `.gitignore` ausgeschlossen; niemals committen.
 - Commits mit kurzer, aussagekräftiger Nachricht.
+- Halte dich an `PRD.md`, `tech-spec.md` und `design.md`.
+- Reines HTML, CSS und JavaScript, eine `index.html`, kein Build-Schritt.
