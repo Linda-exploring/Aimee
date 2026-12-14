@@ -119,6 +119,16 @@ a:hover { color: var(--farbe-radblau-dunkel); }
 }
 .navigation a[aria-current="page"] { border-bottom-color: var(--farbe-radblau); color: var(--farbe-radblau); }
 .navigation a:not(.button):hover { color: var(--farbe-radblau); }
+/* Mobiles Menü: einheitliche Zeilen, Shop-Button über die volle Breite */
+@media (max-width: 59.99rem) {
+  .navigation { flex-direction: column; align-items: stretch; gap: var(--abstand-m); padding-bottom: var(--abstand-m); }
+  .navigation ul { gap: 0; }
+  .navigation a:not(.button) {
+    padding: 0.85rem 0; border-bottom: 1px solid var(--farbe-linie);
+  }
+  .navigation a[aria-current="page"] { border-bottom: 3px solid var(--farbe-radblau); }
+  .navigation .button { width: 100%; justify-content: center; text-align: center; }
+}
 
 /* ===== Abschnitte ===== */
 .abschnitt { padding: var(--abstand-xl) 0; }
