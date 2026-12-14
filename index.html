@@ -174,8 +174,36 @@ a:hover { color: var(--farbe-radblau-dunkel); }
 .fuss p { margin: 0; }
 .fuss__hinweis { margin-top: var(--abstand-m); font-size: 0.85rem; }
 
+/* ===== Bilder (KI-generiert, Kennzeichnung nach design.md) ===== */
+.bild { position: relative; margin: 0; background: var(--farbe-hellgrau); border-radius: var(--radius); overflow: hidden; }
+.bild img { display: block; width: 100%; height: auto; }
+.bild__ki {
+  position: absolute; left: var(--abstand-s); bottom: var(--abstand-s);
+  padding: 0.15rem 0.5rem; font-size: 0.8rem; font-weight: 600;
+  background: var(--farbe-nachtblau); color: #fff; border-radius: var(--radius);
+}
+.bild--breit { margin-top: var(--abstand-l); }
+.bild--karte { border-radius: 0; margin: calc(-1 * var(--abstand-l)) calc(-1 * var(--abstand-l)) var(--abstand-m); }
+.bild--karte img { aspect-ratio: 3 / 2; object-fit: cover; }
+.team { list-style: none; margin: var(--abstand-l) 0 0; padding: 0; display: grid; gap: var(--abstand-m); grid-template-columns: repeat(2, 1fr); }
+.team li { background: var(--farbe-hell); border: 1px solid var(--farbe-linie); border-radius: var(--radius); overflow: hidden; }
+.team .bild { border-radius: 0; }
+.team .bild img { aspect-ratio: 3 / 4; object-fit: cover; object-position: center 20%; }
+.team__text { padding: var(--abstand-m); }
+.team__name { margin: 0; font-weight: 700; }
+.team__rolle { margin: 0 0 var(--abstand-s); font-weight: 600; color: var(--farbe-radblau); }
+.team__detail { margin: 0; font-size: 0.95rem; color: var(--farbe-text-gedaempft); }
+.hero__raster { display: grid; gap: var(--abstand-l); align-items: center; }
+.hero .bild { margin-top: var(--abstand-l); }
+
 /* ===== Tablet und Desktop ===== */
+@media (min-width: 60rem) {
+  .team { grid-template-columns: repeat(5, 1fr); }
+  .hero__raster--bild { grid-template-columns: 1fr 1.1fr; }
+  .hero__raster--bild .bild { margin-top: 0; }
+}
 @media (min-width: 48rem) {
+  .team { grid-template-columns: repeat(3, 1fr); }
   .raster--zwei { grid-template-columns: repeat(2, 1fr); }
   .raster--drei { grid-template-columns: repeat(3, 1fr); }
   .schritte { grid-template-columns: repeat(3, 1fr); }
@@ -241,20 +269,26 @@ a:hover { color: var(--farbe-radblau-dunkel); }
   <div id="start" data-ansicht-bereich="start">
 
     <section class="hero" aria-labelledby="start-titel">
-      <div class="huelle">
-        <span class="marke">Seit 1989 in Kassel</span>
-        <h1 id="start-titel" tabindex="-1">Erst anschauen, dann sagen.</h1>
-        <p class="einleitung">Bei uns bekommen Sie Fahrräder, Reparatur und einen guten Rat, und das mit eigener Werkstatt direkt vor Ort. Man kennt sich hier.</p>
-        <div class="knopfzeile">
-          <a class="button" href="https://shop.radwerk-mitte.example/">
-            <svg class="icon" aria-hidden="true"><use href="#i-warenkorb"/></svg>
-            Räder im Shop ansehen
-          </a>
-          <a class="button button--zweit" href="#kontakt">
-            <svg class="icon" aria-hidden="true"><use href="#i-karte"/></svg>
-            Werkstatt besuchen
-          </a>
+      <div class="huelle hero__raster hero__raster--bild">
+        <div>
+          <span class="marke">Seit 1989 in Kassel</span>
+          <h1 id="start-titel" tabindex="-1">Erst anschauen, dann sagen.</h1>
+          <p class="einleitung">Bei uns bekommen Sie Fahrräder, Reparatur und einen guten Rat, und das mit eigener Werkstatt direkt vor Ort. Man kennt sich hier.</p>
+          <div class="knopfzeile">
+            <a class="button" href="https://shop.radwerk-mitte.example/">
+              <svg class="icon" aria-hidden="true"><use href="#i-warenkorb"/></svg>
+              Räder im Shop ansehen
+            </a>
+            <a class="button button--zweit" href="#kontakt">
+              <svg class="icon" aria-hidden="true"><use href="#i-karte"/></svg>
+              Werkstatt besuchen
+            </a>
+          </div>
         </div>
+        <figure class="bild">
+          <img src="images/hero-team-laden.jpg" width="1600" height="900" alt="Im Laden des Radwerks: eine Mitarbeiterin lacht am Tresen, im Hintergrund wird ein Rad repariert, ein Kind mit Helm schaut sich Räder an.">
+          <figcaption class="bild__ki">KI-generiert</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -264,16 +298,28 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <h2 id="angebot-titel">Rund ums Rad</h2>
         <div class="raster raster--drei">
           <article class="karte">
+            <figure class="bild bild--karte">
+              <img src="images/beratung-verkauf.jpg" width="1536" height="1024" loading="lazy" alt="Ein Mitarbeiter berät eine Kundin im Laden an einem Fahrrad.">
+              <figcaption class="bild__ki">KI-generiert</figcaption>
+            </figure>
             <svg class="icon" aria-hidden="true"><use href="#i-rad"/></svg>
             <h3>Räder kaufen</h3>
             <p>Stöbern Sie im Shop und kommen Sie zum Probefahren und Beraten in den Laden.</p>
           </article>
           <article class="karte">
+            <figure class="bild bild--karte">
+              <img src="images/werkstatt.jpg" width="1600" height="900" loading="lazy" alt="Die Werkstatt: Mitarbeitende arbeiten an Rädern in Montageständern, an der Wand hängt das Werkzeug.">
+              <figcaption class="bild__ki">KI-generiert</figcaption>
+            </figure>
             <svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>
             <h3>Reparatur in der Werkstatt</h3>
             <p>Wir schauen uns Ihr Rad zuerst an und sagen Ihnen dann, was nötig ist. Reparieren geht bei uns vor Ersetzen.</p>
           </article>
           <article class="karte">
+            <figure class="bild bild--karte">
+              <img src="images/selbsthilfewerkstatt.jpg" width="1600" height="900" loading="lazy" alt="In der Selbsthilfewerkstatt zeigt ein Mann einer Frau, wie die Kettenschaltung an ihrem Rad funktioniert.">
+              <figcaption class="bild__ki">KI-generiert</figcaption>
+            </figure>
             <svg class="icon" aria-hidden="true"><use href="#i-hilfe"/></svg>
             <h3>Selbsthilfewerkstatt</h3>
             <p>Ständer, Werkzeug und ein guter Rat direkt neben den Läden. Wer mag, schraubt allein, und wer fragt, bekommt Hilfe.</p>
@@ -287,6 +333,10 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <p class="ueberzeile">Verwurzelt in Kassel und Göttingen</p>
         <h2 id="lokal-titel">Viele haben hier schon als Kinder ihr Rad aufgepumpt</h2>
         <p>Heiner Vogelsang eröffnete 1989 eine Werkstatt in einem Kasseler Hinterhof. Heute führt seine Tochter Merle die Firma, und Heiner leitet weiter die Werkstatt.</p>
+        <figure class="bild bild--breit">
+          <img src="images/kassel-seit-1989.jpg" width="1600" height="900" loading="lazy" alt="Die Filiale in Kassel mit blauer Markise, Ladenschild „Seit 1989 in Kassel“, Fahrrad vor der Tür und einer Tafel „Willkommen bei Radwerk Mitte“.">
+          <figcaption class="bild__ki">KI-generiert</figcaption>
+        </figure>
         <div class="raster raster--drei">
           <article class="karte">
             <svg class="icon" aria-hidden="true"><use href="#i-schule"/></svg>
@@ -304,6 +354,56 @@ a:hover { color: var(--farbe-radblau-dunkel); }
             <p>Was wir zusagen, halten wir. Und wenn etwas länger dauert, sagen wir es Ihnen rechtzeitig.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="team" aria-labelledby="team-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Menschen im Haus</p>
+        <h2 id="team-titel">Wer hier für Sie da ist</h2>
+        <p>Von der Werkstatt bis zum Einkauf: Das sind die Menschen, mit denen Sie bei uns zu tun haben.</p>
+        <ul class="team">
+          <li>
+            <figure class="bild"><img src="images/merle-vogelsang.jpg" width="640" height="853" loading="lazy" alt="Porträt von Merle Vogelsang im Laden"><figcaption class="bild__ki">KI-generiert</figcaption></figure>
+            <div class="team__text"><h3 class="team__name">Merle Vogelsang</h3><p class="team__rolle">Geschäftsführung</p><p class="team__detail">„Ich sortiere kurz.“ Schaut vor Terminen kurz aus dem Fenster.</p></div>
+          </li>
+          <li>
+            <figure class="bild"><img src="images/heiner-vogelsang.jpg" width="640" height="853" loading="lazy" alt="Porträt von Heiner Vogelsang in der Werkstatt"><figcaption class="bild__ki">KI-generiert</figcaption></figure>
+            <div class="team__text"><h3 class="team__name">Heiner Vogelsang</h3><p class="team__rolle">Werkstatt, Gründer</p><p class="team__detail">„Das ist nicht die Kette.“ Hört Probleme, bevor er sie sieht.</p></div>
+          </li>
+          <li>
+            <figure class="bild"><img src="images/dilan-aydin.jpg" width="352" height="533" loading="lazy" alt="Porträt von Dilan Aydın"><figcaption class="bild__ki">KI-generiert</figcaption></figure>
+            <div class="team__text"><h3 class="team__name">Dilan Aydın</h3><p class="team__rolle">Vertrieb für Firmenkunden</p><p class="team__detail">Merkt sich zu jedem Kunden einen Satz.</p></div>
+          </li>
+          <li>
+            <figure class="bild"><img src="images/svenja-kowalczyk.jpg" width="352" height="533" loading="lazy" alt="Porträt von Svenja Kowalczyk"><figcaption class="bild__ki">KI-generiert</figcaption></figure>
+            <div class="team__text"><h3 class="team__name">Svenja Kowalczyk</h3><p class="team__rolle">Onlinehandel und Marketing</p><p class="team__detail">Mag Produktfotos bei Tageslicht.</p></div>
+          </li>
+          <li>
+            <figure class="bild"><img src="images/piet-janssen.jpg" width="352" height="533" loading="lazy" alt="Porträt von Piet Janssen"><figcaption class="bild__ki">KI-generiert</figcaption></figure>
+            <div class="team__text"><h3 class="team__name">Piet Janssen</h3><p class="team__rolle">Einkauf</p><p class="team__detail">Bleibt freundlich, auch wenn die Lieferung fehlt.</p></div>
+          </li>
+          <li>
+            <figure class="bild"><img src="images/amara-osei.jpg" width="352" height="533" loading="lazy" alt="Porträt von Amara Osei"><figcaption class="bild__ki">KI-generiert</figcaption></figure>
+            <div class="team__text"><h3 class="team__name">Amara Osei</h3><p class="team__rolle">Kundenservice</p><p class="team__detail">Liest Beschwerden ganz, bevor sie antwortet.</p></div>
+          </li>
+          <li>
+            <figure class="bild"><img src="images/gerd-nolte.jpg" width="352" height="533" loading="lazy" alt="Porträt von Gerd Nolte im Lager"><figcaption class="bild__ki">KI-generiert</figcaption></figure>
+            <div class="team__text"><h3 class="team__name">Gerd Nolte</h3><p class="team__rolle">Lagerleitung</p><p class="team__detail">Beschriftet alles, auch ein Schild „Schilder“.</p></div>
+          </li>
+          <li>
+            <figure class="bild"><img src="images/katrin-dietz.jpg" width="352" height="533" loading="lazy" alt="Porträt von Katrin Dietz"><figcaption class="bild__ki">KI-generiert</figcaption></figure>
+            <div class="team__text"><h3 class="team__name">Katrin Dietz</h3><p class="team__rolle">Personal</p><p class="team__detail">Sucht Zweiradmechatroniker:innen für beide Werkstätten.</p></div>
+          </li>
+          <li>
+            <figure class="bild"><img src="images/tomasz-wieczorek.jpg" width="352" height="533" loading="lazy" alt="Porträt von Tomasz Wieczorek"><figcaption class="bild__ki">KI-generiert</figcaption></figure>
+            <div class="team__text"><h3 class="team__name">Tomasz Wieczorek</h3><p class="team__rolle">Controlling</p><p class="team__detail">Erzählt Zahlen wie Krimis.</p></div>
+          </li>
+          <li>
+            <figure class="bild"><img src="images/ines-falkenberg.jpg" width="352" height="533" loading="lazy" alt="Porträt von Dr. Ines Falkenberg"><figcaption class="bild__ki">KI-generiert</figcaption></figure>
+            <div class="team__text"><h3 class="team__name">Dr. Ines Falkenberg</h3><p class="team__rolle">Datenschutz, extern</p><p class="team__detail">Bringt Kuchen und eine Ampel aus Karton mit.</p></div>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -388,6 +488,10 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <p class="ueberzeile">Wartung</p>
         <h2 id="wartung-titel">Die Werkstatt gehört zum Haus</h2>
         <p>Diensträder werden gefahren und müssen gewartet werden. Das übernimmt unsere eigene Werkstatt, die Wege sind kurz, und Sie sprechen mit den Menschen, die auch schrauben.</p>
+        <figure class="bild bild--breit">
+          <img src="images/werkstatt.jpg" width="1600" height="900" loading="lazy" alt="Die eigene Werkstatt in Kassel: Mitarbeitende warten Räder an Montageständern.">
+          <figcaption class="bild__ki">KI-generiert</figcaption>
+        </figure>
         <div class="raster raster--zwei">
           <article class="karte">
             <svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>
