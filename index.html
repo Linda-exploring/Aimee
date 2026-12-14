@@ -166,6 +166,25 @@ a:hover { color: var(--farbe-radblau-dunkel); }
 .kontaktliste { list-style: none; padding: 0; margin: 0 0 var(--abstand-m); display: grid; gap: var(--abstand-s); }
 .kontaktliste li { display: flex; align-items: flex-start; gap: var(--abstand-s); }
 
+/* ===== Anfrage-Formular ===== */
+.formular { max-width: 40rem; margin-top: var(--abstand-l); display: grid; gap: var(--abstand-m); }
+.feld { display: grid; gap: 0.35rem; }
+.feld label { font-weight: 600; }
+.feld .hinweis { font-weight: 400; color: var(--farbe-text-gedaempft); }
+.feld input, .feld select, .feld textarea {
+  width: 100%; padding: 0.7rem 0.8rem; font: inherit; color: var(--farbe-nachtblau);
+  background: var(--farbe-hell); border: 2px solid var(--farbe-text-gedaempft); border-radius: var(--radius);
+}
+.feld textarea { min-height: 8rem; resize: vertical; }
+.feld [aria-invalid="true"] { border-color: #b3261e; }
+.fehler { margin: 0; color: #b3261e; font-weight: 600; }
+.fehlerliste { max-width: 40rem; margin-top: var(--abstand-l); padding: var(--abstand-m); border: 2px solid #b3261e; border-radius: var(--radius); background: var(--farbe-hell); }
+.fehlerliste h2 { font-size: 1.1rem; margin-bottom: var(--abstand-s); }
+.fehlerliste ul { margin: 0; padding-left: 1.25rem; }
+.bestaetigung { max-width: 40rem; margin-top: var(--abstand-l); padding: var(--abstand-l); background: var(--farbe-hell); border: 2px solid var(--farbe-radblau); border-radius: var(--radius); }
+.bestaetigung h2 { font-size: 1.3rem; }
+.datenschutzhinweis { font-size: 0.95rem; color: var(--farbe-text-gedaempft); }
+
 /* ===== Fußzeile ===== */
 .fuss { background: var(--farbe-nachtblau); color: #fff; padding: var(--abstand-l) 0; font-size: 0.95rem; }
 .fuss a { color: var(--farbe-cyan); }
@@ -184,6 +203,12 @@ a:hover { color: var(--farbe-radblau-dunkel); }
   .menue-knopf { display: none !important; }
   .navigation, .js .navigation[data-offen="false"] { display: flex; width: auto; flex-wrap: nowrap; gap: var(--abstand-l); }
   .navigation ul { flex-direction: row; width: auto; gap: var(--abstand-l); }
+}
+/* Kleine Bildschirme: Der Button der B2B-Ansicht soll ohne Scrollen sichtbar sein */
+@media (max-width: 47.99rem) {
+  .hero { padding: var(--abstand-l) 0; }
+  .hero .einleitung { margin-bottom: 0; }
+  .hero .knopfzeile { margin-top: var(--abstand-m); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -341,9 +366,9 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <h1 id="b2b-titel" tabindex="-1">Dienstradleasing mit Werkstatt vor Ort</h1>
         <p class="einleitung">Wir beraten Sie, stellen die Räder bereit und warten sie in unserer eigenen Werkstatt in Kassel. Sie haben einen festen Ansprechpartner statt einer Hotline.</p>
         <div class="knopfzeile">
-          <a class="button" href="mailto:firmenkunden@radwerk-mitte.example?subject=B2B-Anfrage%20Dienstradleasing">
+          <a class="button" href="#anfrage">
             <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-            Beratung anfragen
+            Angebot anfragen
           </a>
         </div>
       </div>
@@ -437,7 +462,74 @@ a:hover { color: var(--farbe-radblau-dunkel); }
           <li><svg class="icon" aria-hidden="true"><use href="#i-telefon"/></svg><span><a href="tel:+495615550110">0561 555 0110</a></span></li>
         </ul>
         <div class="knopfzeile">
-          <a class="button" href="mailto:firmenkunden@radwerk-mitte.example?subject=B2B-Anfrage%20Dienstradleasing">Beratung anfragen</a>
+          <a class="button" href="#anfrage">Angebot anfragen</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== ANFRAGE (B2B-FORMULAR) ===================== -->
+  <div id="anfrage" data-ansicht-bereich="anfrage">
+    <section class="abschnitt" aria-labelledby="anfrage-titel">
+      <div class="huelle">
+        <p class="ueberzeile">Dienstradleasing</p>
+        <h1 id="anfrage-titel" tabindex="-1">Angebot anfragen</h1>
+        <p class="einleitung">Sagen Sie uns kurz, wer Sie sind und wie viele Beschäftigte Sie haben. Wir melden uns bei Ihnen. Felder mit * müssen Sie ausfüllen.</p>
+
+        <div class="fehlerliste" id="fehlerliste" role="alert" tabindex="-1" hidden>
+          <h2>Bitte prüfen Sie Ihre Angaben</h2>
+          <ul id="fehlerliste-eintraege"></ul>
+        </div>
+
+        <form class="formular" id="anfrage-formular" novalidate>
+          <div class="feld">
+            <label for="f-firma">Firma *</label>
+            <input type="text" id="f-firma" name="firma" autocomplete="organization" required>
+            <p class="fehler" id="f-firma-fehler" hidden></p>
+          </div>
+          <div class="feld">
+            <label for="f-person">Ansprechperson *</label>
+            <input type="text" id="f-person" name="person" autocomplete="name" required>
+            <p class="fehler" id="f-person-fehler" hidden></p>
+          </div>
+          <div class="feld">
+            <label for="f-mail">E-Mail *</label>
+            <input type="email" id="f-mail" name="mail" autocomplete="email" required>
+            <p class="fehler" id="f-mail-fehler" hidden></p>
+          </div>
+          <div class="feld">
+            <label for="f-telefon">Telefon <span class="hinweis">(freiwillig)</span></label>
+            <input type="tel" id="f-telefon" name="telefon" autocomplete="tel">
+          </div>
+          <div class="feld">
+            <label for="f-zahl">Ungefähre Zahl der Beschäftigten *</label>
+            <select id="f-zahl" name="zahl" required>
+              <option value="">Bitte wählen</option>
+              <option>bis 25</option>
+              <option>26 bis 100</option>
+              <option>101 bis 500</option>
+              <option>über 500</option>
+            </select>
+            <p class="fehler" id="f-zahl-fehler" hidden></p>
+          </div>
+          <div class="feld">
+            <label for="f-nachricht">Nachricht <span class="hinweis">(freiwillig)</span></label>
+            <textarea id="f-nachricht" name="nachricht"></textarea>
+          </div>
+          <p class="datenschutzhinweis">Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</p>
+          <div>
+            <button class="button" type="submit">
+              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+              Anfrage senden
+            </button>
+          </div>
+        </form>
+
+        <div class="bestaetigung" id="bestaetigung" role="status" tabindex="-1" hidden>
+          <h2>Vielen Dank für Ihre Anfrage</h2>
+          <p>Ihr E-Mail-Programm hat sich mit einer fertigen Nachricht geöffnet. Bitte senden Sie diese dort ab, erst dann erreicht sie uns.</p>
+          <p>Es hat sich nichts geöffnet? Schreiben Sie uns direkt an <a href="mailto:firmenkunden@radwerk-mitte.example?subject=Dienstrad%20B2B">firmenkunden@radwerk-mitte.example</a> oder rufen Sie an: <a href="tel:+495615550110">0561 555 0110</a>.</p>
+          <p><a href="#b2b">Zurück zum Dienstradleasing</a></p>
         </div>
       </div>
     </section>
@@ -475,7 +567,7 @@ a:hover { color: var(--farbe-radblau-dunkel); }
         <h2>Server-Logdateien</h2>
         <p>Beim Aufruf der Seite verarbeitet der Webserver technisch notwendige Daten, zum Beispiel die IP-Adresse, Datum und Uhrzeit sowie die abgerufene Seite. Das dient dem sicheren Betrieb der Seite.</p>
         <h2>Kontakt per E-Mail oder Telefon</h2>
-        <p>Wenn Sie uns schreiben oder anrufen, verwenden wir Ihre Angaben nur, um Ihre Anfrage zu beantworten. Auf der Seite gibt es kein Formular.</p>
+        <p>Wenn Sie uns schreiben oder anrufen, verwenden wir Ihre Angaben nur, um Ihre Anfrage zu beantworten. Auch das Anfrageformular für Unternehmen sendet nichts an unseren Server: Es öffnet Ihr E-Mail-Programm mit einer vorbereiteten Nachricht, die Sie selbst absenden.</p>
         <h2>Externer Shop</h2>
         <p>Der Link „Zum Shop“ führt zu einem externen Anbieter. Dort gelten dessen eigene Datenschutzhinweise.</p>
         <h2>Ihre Rechte</h2>
@@ -512,6 +604,7 @@ a:hover { color: var(--farbe-radblau-dunkel); }
   var titel = {
     start: 'Das nette Radwerk – Fahrräder, Werkstatt und Dienstradleasing in Kassel',
     b2b: 'Dienstradleasing für Unternehmen – Das nette Radwerk',
+    anfrage: 'Dienstrad-Angebot anfragen – Das nette Radwerk',
     impressum: 'Impressum – Das nette Radwerk',
     datenschutz: 'Datenschutz – Das nette Radwerk'
   };
@@ -557,7 +650,9 @@ a:hover { color: var(--farbe-radblau-dunkel); }
     });
 
     document.querySelectorAll('[data-ansicht]').forEach(function (link) {
-      if (link.getAttribute('data-ansicht') === aktiv) {
+      /* Die Anfrage gehört zum Bereich "Für Unternehmen" */
+      var navAktiv = (aktiv === 'anfrage') ? 'b2b' : aktiv;
+      if (link.getAttribute('data-ansicht') === navAktiv) {
         link.setAttribute('aria-current', 'page');
       } else {
         link.removeAttribute('aria-current');
@@ -577,6 +672,113 @@ a:hover { color: var(--farbe-radblau-dunkel); }
 
   window.addEventListener('hashchange', anzeigen);
   anzeigen();
+})();
+
+/* Anfrage-Formular: Pflichtfeldprüfung und Übergabe an das E-Mail-Programm (kein Backend) */
+(function () {
+  'use strict';
+
+  var EMPFAENGER = 'firmenkunden@radwerk-mitte.example'; /* vorläufig, Postfach noch nicht entschieden */
+  var form = document.getElementById('anfrage-formular');
+  var liste = document.getElementById('fehlerliste');
+  var listeEintraege = document.getElementById('fehlerliste-eintraege');
+  var bestaetigung = document.getElementById('bestaetigung');
+
+  var pflicht = [
+    { id: 'f-firma', text: 'Bitte geben Sie den Namen Ihrer Firma an.' },
+    { id: 'f-person', text: 'Bitte geben Sie eine Ansprechperson an.' },
+    { id: 'f-mail', text: 'Bitte geben Sie Ihre E-Mail-Adresse an.', formatText: 'Bitte prüfen Sie die E-Mail-Adresse, sie sieht nicht vollständig aus.' },
+    { id: 'f-zahl', text: 'Bitte wählen Sie die ungefähre Zahl der Beschäftigten.' }
+  ];
+
+  function fehlerSetzen(id, text) {
+    var feld = document.getElementById(id);
+    var meldung = document.getElementById(id + '-fehler');
+    if (text) {
+      meldung.textContent = text;
+      meldung.hidden = false;
+      feld.setAttribute('aria-invalid', 'true');
+      feld.setAttribute('aria-describedby', id + '-fehler');
+    } else {
+      meldung.hidden = true;
+      feld.removeAttribute('aria-invalid');
+      feld.removeAttribute('aria-describedby');
+    }
+  }
+
+  function pruefen() {
+    var fehler = [];
+    pflicht.forEach(function (p) {
+      var wert = document.getElementById(p.id).value.trim();
+      var text = '';
+      if (!wert) {
+        text = p.text;
+      } else if (p.id === 'f-mail' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(wert)) {
+        text = p.formatText;
+      }
+      fehlerSetzen(p.id, text);
+      if (text) { fehler.push({ id: p.id, text: text }); }
+    });
+    return fehler;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    bestaetigung.hidden = true;
+    var fehler = pruefen();
+
+    if (fehler.length) {
+      listeEintraege.textContent = '';
+      fehler.forEach(function (f) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + f.id;
+        a.textContent = f.text;
+        /* Link springt zum Feld, ohne die Ansicht zu wechseln */
+        a.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          document.getElementById(f.id).focus();
+        });
+        li.appendChild(a);
+        listeEintraege.appendChild(li);
+      });
+      liste.hidden = false;
+      liste.focus();
+      return;
+    }
+
+    liste.hidden = true;
+    var wert = function (id) { return document.getElementById(id).value.trim(); };
+    var zeilen = [
+      'Firma: ' + wert('f-firma'),
+      'Ansprechperson: ' + wert('f-person'),
+      'E-Mail: ' + wert('f-mail'),
+      'Telefon: ' + (wert('f-telefon') || '(nicht angegeben)'),
+      'Beschäftigte: ' + wert('f-zahl'),
+      '',
+      'Nachricht:',
+      wert('f-nachricht')
+    ];
+    var adresse = 'mailto:' + EMPFAENGER +
+      '?subject=' + encodeURIComponent('Dienstrad B2B') +
+      '&body=' + encodeURIComponent(zeilen.join('\r\n'));
+
+    form.hidden = true;
+    bestaetigung.hidden = false;
+    bestaetigung.focus();
+    window.location.href = adresse;
+  });
+
+  /* Beim Verlassen der Ansicht wird das Formular für den nächsten Besuch zurückgesetzt */
+  window.addEventListener('hashchange', function () {
+    if (window.location.hash !== '#anfrage') {
+      form.reset();
+      form.hidden = false;
+      bestaetigung.hidden = true;
+      liste.hidden = true;
+      pflicht.forEach(function (p) { fehlerSetzen(p.id, ''); });
+    }
+  });
 })();
 </script>
 </body>
